@@ -1,0 +1,763 @@
+@{
+    ViewData["Title"] = "Звіти та статистика";
+}
+
+<link rel="stylesheet" href="~/css/admin-enhanced.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Звіти та статистика музею
+                </h1>
+                <div>
+                    <button class="btn btn-outline-primary" onclick="window.print()">
+                        <i class="fas fa-print me-2"></i>Друк
+                    </button>
+                    <a href="/admin" class="btn btn-secondary ms-2">
+                        <i class="fas fa-arrow-left me-2"></i>До експонатів
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Загальна статистика -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Загальна статистика музею</h3>
+                </div>
+                <div class="card-body">
+                    @if (ViewBag.OverallStats != null)
+                    {
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-primary text-white">
+                                    <div class="card-body text-center">
+                                        <h4 class="mb-1">@ViewBag.OverallStats.TotalExhibits</h4>
+                                        <small>Всього експонатів</small>
+                                    </div>
+                                </div>
+                            </div>
+                      
+                       
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-info text-white">
+                                    <div class="card-body text-center">
+                                        <h4 class="mb-1">@ViewBag.OverallStats.AverageRating.ToString("F1")</h4>
+                                        <small>Середній рейтинг</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-secondary text-white">
+                                    <div class="card-body text-center">
+                                        <h4 class="mb-1">@ViewBag.OverallStats.TotalCategories</h4>
+                                        <small>Категорій</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <div class="card bg-dark text-white">
+                                    <div class="card-body text-center">
+                                        <h4 class="mb-1">@ViewBag.OverallStats.TotalPeriods</h4>
+                                        <small>Періодів</small>
+                                    </div>
+                                </div>
+                            </div>
+                          
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Статистика по категоріях -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">Статистика по категоріях</h3>
+                    <a href="/admin/api/export-exhibits?format=csv" class="btn btn-sm btn-success">
+                        <i class="fas fa-download me-1"></i>CSV
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Категорія</th>
+                                    <th>Всього</th>
+                                    <th>Доступні</th>
+                                    <th>Середня ціна</th>
+                                    <th>Середній рейтинг</th>
+                                    <th>Загальна вартість</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.CategoryStats != null)
+                                {
+                                    @foreach (var stat in ViewBag.CategoryStats)
+                                    {
+                                        <tr>
+                                            <td><strong>@stat.Category</strong></td>
+                                            <td>@stat.TotalExhibits</td>
+                                            <td>@stat.AvailableExhibits</td>
+                                            <td>@stat.AveragePrice?.ToString("C", new System.Globalization.CultureInfo("uk-UA")) </td>
+                                            <td>@stat.AverageRating.ToString("F1")</td>
+                                            <td>@stat.TotalValue?.ToString("C", new System.Globalization.CultureInfo("uk-UA"))</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Візуалізація агрегованих даних -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Візуалізація агрегованих даних</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Кругова діаграма розподілу експонатів по категоріях -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Розподіл експонатів по категоріях</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="categoryPieChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Стовпчаста діаграма кількості експонатів -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Кількість експонатів за категоріями</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="categoryBarChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Діаграма середніх рейтингів -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Середній рейтинг за категоріями</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="ratingChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Діаграма розподілу цін -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Середня ціна за категоріями</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="priceChart" width="400" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Діаграма активності за часом (симульовані дані) -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Активність відвідувачів за останні 7 днів</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="activityChart" width="800" height="300"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Теплова карта інтенсивності запитів -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Інтенсивність пошукових запитів за категоріями</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="table-responsive">
+                                        <table class="table table-bordered text-center">
+                                            <thead>
+                                                <tr>
+                                                    <th>Категорія / Час</th>
+                                                    <th>00:00-04:00</th>
+                                                    <th>04:00-08:00</th>
+                                                    <th>08:00-12:00</th>
+                                                    <th>12:00-16:00</th>
+                                                    <th>16:00-20:00</th>
+                                                    <th>20:00-24:00</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="heatmapBody">
+                                                <!-- Дані будуть згенеровані JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Топ експонатів за популярністю -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Топ-20 експонатів за популярністю</h3>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Назва</th>
+                                    <th>Категорія</th>
+                                    <th>Період</th>
+                                    <th>Рейтинг</th>
+                                    <th>Ціна</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.TopExhibits != null)
+                                {
+                                    @foreach (var exhibit in ViewBag.TopExhibits)
+                                    {
+                                        <tr>
+                                            <td><strong>@exhibit.Title</strong></td>
+                                            <td>@exhibit.Category</td>
+                                            <td>@exhibit.Period</td>
+                                            <td>@exhibit.Rating.ToString("F1")</td>
+                                            <td>@(exhibit.Price?.ToString("C", new System.Globalization.CultureInfo("uk-UA")) ?? "Безкоштовно")</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Дані для графіків - спочатку використовуємо ViewBag, потім завантажимо з API
+    let categoryStats = @Html.Raw(Json.Serialize(ViewBag.CategoryStats ?? new List<object>()));
+    let chartData = null;
+
+    // Кольори для графіків
+    const colors = [
+        '#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#9966FF', '#FF9F40',
+        '#FF6384', '#C9CBCF', '#4BC0C0', '#FF6384', '#36A2EB', '#FFCE56'
+    ];
+
+    // Функція для завантаження даних з API
+    async function loadChartData() {
+        try {
+            const response = await fetch('/admin/api/chart-data');
+            if (response.ok) {
+                chartData = await response.json();
+                updateChartsWithRealData();
+                showLastUpdated();
+            }
+        } catch (error) {
+            console.error('Error loading chart data:', error);
+            showError('Не вдалося завантажити дані з API');
+        }
+    }
+
+    // Оновлення графіків реальними даними
+    function updateChartsWithRealData() {
+        if (!chartData) return;
+
+        // Оновлення даних категорій
+        categoryStats = chartData.Categories;
+
+        // Оновлення кругової діаграми
+        updateChart('categoryPieChart', {
+            labels: categoryStats.map(s => s.Category),
+            datasets: [{
+                data: categoryStats.map(s => s.TotalExhibits),
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        });
+
+        // Оновлення стовпчастої діаграми
+        updateChart('categoryBarChart', {
+            labels: categoryStats.map(s => s.Category),
+            datasets: [{
+                label: 'Всього експонатів',
+                data: categoryStats.map(s => s.TotalExhibits),
+                backgroundColor: '#36A2EB',
+                borderColor: '#36A2EB',
+                borderWidth: 1
+            }, {
+                label: 'Доступні експонати',
+                data: categoryStats.map(s => s.AvailableExhibits),
+                backgroundColor: '#4BC0C0',
+                borderColor: #4BC0C0',
+                borderWidth: 1
+            }]
+        });
+
+        // Оновлення діаграми рейтингів
+        updateChart('ratingChart', {
+            labels: categoryStats.map(s => s.Category),
+            datasets: [{
+                label: 'Середній рейтинг',
+                data: categoryStats.map(s => s.AverageRating),
+                backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                borderColor: 'rgba(255, 99, 132, 1)',
+                borderWidth: 2,
+                pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+            }]
+        });
+
+        // Оновлення діаграми цін
+        updateChart('priceChart', {
+            labels: categoryStats.map(s => s.Category),
+            datasets: [{
+                label: 'Середня ціна',
+                data: categoryStats.map(s => s.AveragePrice || 0),
+                backgroundColor: colors,
+                borderWidth: 2,
+                borderColor: '#fff'
+            }]
+        });
+
+        // Оновлення даних активності
+        if (chartData.Activity) {
+            updateChart('activityChart', {
+                labels: chartData.Activity.map(a => a.DayOfWeek),
+                datasets: [{
+                    label: 'Кількість відвідувачів',
+                    data: chartData.Activity.map(a => a.Visitors),
+                    borderColor: '#36A2EB',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Пошукові запити',
+                    data: chartData.Activity.map(a => a.Searches),
+                    borderColor: '#FF6384',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            });
+        }
+    }
+
+    // Функція для оновлення конкретного графіка
+    function updateChart(chartId, newData) {
+        const chart = Chart.getChart(chartId);
+        if (chart) {
+            chart.data = newData;
+            chart.update();
+        }
+    }
+
+    // Показати час останнього оновлення
+    function showLastUpdated() {
+        if (chartData && chartData.LastUpdated) {
+            const lastUpdated = new Date(chartData.LastUpdated);
+            const formattedTime = lastUpdated.toLocaleString('uk-UA');
+
+            let statusElement = document.getElementById('lastUpdated');
+            if (!statusElement) {
+                statusElement = document.createElement('div');
+                statusElement.id = 'lastUpdated';
+                statusElement.className = 'alert alert-info mt-3';
+                statusElement.innerHTML = `<i class="fas fa-info-circle me-2"></i>Дані оновлено: ${formattedTime}`;
+                document.querySelector('.container-fluid').appendChild(statusElement);
+            } else {
+                statusElement.innerHTML = `<i class="fas fa-info-circle me-2"></i>Дані оновлено: ${formattedTime}`;
+            }
+        }
+    }
+
+    // Показати помилку
+    function showError(message) {
+        let errorElement = document.getElementById('errorMessage');
+        if (!errorElement) {
+            errorElement = document.createElement('div');
+            errorElement.id = 'errorMessage';
+            errorElement.className = 'alert alert-danger mt-3';
+            errorElement.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+            document.querySelector('.container-fluid').appendChild(errorElement);
+        } else {
+            errorElement.innerHTML = `<i class="fas fa-exclamation-triangle me-2"></i>${message}`;
+        }
+    }
+
+    // Ініціалізація графіків
+    function initializeCharts() {
+        // 1. Кругова діаграма розподілу експонатів по категоріях
+        const categoryPieCtx = document.getElementById('categoryPieChart').getContext('2d');
+        new Chart(categoryPieCtx, {
+            type: 'pie',
+            data: {
+                labels: categoryStats.map(s => s.Category),
+                datasets: [{
+                    data: categoryStats.map(s => s.TotalExhibits),
+                    backgroundColor: colors,
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Розподіл експонатів'
+                    }
+                }
+            }
+        });
+
+        // 2. Стовпчаста діаграма кількості експонатів
+        const categoryBarCtx = document.getElementById('categoryBarChart').getContext('2d');
+        new Chart(categoryBarCtx, {
+            type: 'bar',
+            data: {
+                labels: categoryStats.map(s => s.Category),
+                datasets: [{
+                    label: 'Всього експонатів',
+                    data: categoryStats.map(s => s.TotalExhibits),
+                    backgroundColor: '#36A2EB',
+                    borderColor: '#36A2EB',
+                    borderWidth: 1
+                }, {
+                    label: 'Доступні експонати',
+                    data: categoryStats.map(s => s.AvailableExhibits),
+                    backgroundColor: '#4BC0C0',
+                    borderColor: '#4BC0C0',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Кількість експонатів'
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Порівняння загальної та доступної кількості'
+                    }
+                }
+            }
+        });
+
+        // 3. Діаграма середніх рейтингів
+        const ratingCtx = document.getElementById('ratingChart').getContext('2d');
+        new Chart(ratingCtx, {
+            type: 'radar',
+            data: {
+                labels: categoryStats.map(s => s.Category),
+                datasets: [{
+                    label: 'Середній рейтинг',
+                    data: categoryStats.map(s => s.AverageRating),
+                    backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                    borderColor: 'rgba(255, 99, 132, 1)',
+                    borderWidth: 2,
+                    pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 5,
+                        title: {
+                            display: true,
+                            text: 'Рейтинг'
+                        }
+                    }
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Рейтинги за категоріями'
+                    }
+                }
+            }
+        });
+
+        // 4. Діаграма розподілу цін
+        const priceCtx = document.getElementById('priceChart').getContext('2d');
+        new Chart(priceCtx, {
+            type: 'doughnut',
+            data: {
+                labels: categoryStats.map(s => s.Category),
+                datasets: [{
+                    label: 'Середня ціна',
+                    data: categoryStats.map(s => s.AveragePrice || 0),
+                    backgroundColor: colors,
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Середня ціна за категоріями'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const label = context.label || '';
+                                const value = context.parsed || 0;
+                                return label + ': ' + value.toFixed(2) + ' грн';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 5. Діаграма активності за часом (симульовані дані)
+        const activityCtx = document.getElementById('activityChart').getContext('2d');
+        const days = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'];
+        new Chart(activityCtx, {
+            type: 'line',
+            data: {
+                labels: days,
+                datasets: [{
+                    label: 'Кількість відвідувачів',
+                    data: [245, 312, 289, 345, 423, 512, 389],
+                    borderColor: '#36A2EB',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }, {
+                    label: 'Пошукові запити',
+                    data: [89, 134, 112, 156, 189, 234, 167],
+                    borderColor: '#FF6384',
+                    backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Кількість'
+                    }
+                }
+            },
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Динаміка активності за тиждень'
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+            }
+        });
+    }
+
+    // 6. Теплова карта інтенсивності запитів
+    function generateHeatmap() {
+        const heatmapBody = document.getElementById('heatmapBody');
+        const timeSlots = ['00:00-04:00', '04:00-08:00', '08:00-12:00', '12:00-16:00', '16:00-20:00', '20:00-24:00'];
+
+        // Очищення існуючих даних
+        heatmapBody.innerHTML = '';
+
+        categoryStats.forEach(category => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td><strong>${category.Category}</strong></td>`;
+
+            timeSlots.forEach(() => {
+                const intensity = Math.floor(Math.random() * 100);
+                let heatClass = '';
+                let textColor = '#000';
+
+                if (intensity >= 80) {
+                    heatClass = 'bg-danger';
+                    textColor = '#fff';
+                } else if (intensity >= 60) {
+                    heatClass = 'bg-warning';
+                } else if (intensity >= 40) {
+                    heatClass = 'bg-info';
+                    textColor = '#fff';
+                } else if (intensity >= 20) {
+                    heatClass = 'bg-success';
+                    textColor = '#fff';
+                } else {
+                    heatClass = 'bg-light';
+                }
+
+                row.innerHTML += `<td class="${heatClass}" style="color: ${textColor}; font-weight: bold;" title="Інтенсивність: ${intensity}">${intensity}</td>`;
+            });
+
+            heatmapBody.appendChild(row);
+        });
+    }
+
+    // 7. Інтерактивні елементи для деталізації показників
+    function makeChartsInteractive() {
+        document.querySelectorAll('canvas').forEach(canvas => {
+            canvas.addEventListener('click', function() {
+                // Тут можна додати логіку для показу детальної інформації
+                const chart = Chart.getChart(canvas.id);
+                if (chart && chart.config.type === 'pie') {
+                    // Показати детальну інформацію при кліку на сектор кругової діаграми
+                    console.log('Клік по графіку:', canvas.id, 'Тип:', chart.config.type);
+                }
+            });
+        });
+    }
+
+    // 8. Додання кнопки для перезавантаження даних
+    function addRefreshButton() {
+        const refreshBtn = document.createElement('button');
+        refreshBtn.className = 'btn btn-outline-primary mb-3';
+        refreshBtn.innerHTML = '<i class="fas fa-sync-alt me-2"></i>Оновити дані';
+        refreshBtn.onclick = function() {
+            loadChartData();
+            this.disabled = true;
+            this.innerHTML = '<i class="fas fa-sync-alt fa-spin me-2"></i>Завантаження...';
+
+            setTimeout(() => {
+                this.disabled = false;
+                this.innerHTML = '<i class="fas fa-sync-alt me-2"></i>Оновити дані';
+            }, 2000);
+        };
+
+        const firstCard = document.querySelector('.card');
+        if (firstCard) {
+            firstCard.parentNode.insertBefore(refreshBtn, firstCard);
+        }
+    }
+
+    // Ініціалізація всього при завантаженні сторінки
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeCharts();
+        generateHeatmap();
+        makeChartsInteractive();
+        addRefreshButton();
+
+        // Завантаження реальних даних з API
+        setTimeout(loadChartData, 1000);
+
+        // Автоматичне оновлення кожні 30 секунд
+        setInterval(loadChartData, 30000);
+    });
+</script>
+
+<style>
+    .canvas-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+
+    .card-body .canvas-container {
+        margin-bottom: 1rem;
+    }
+
+    /* Стилі для теплової карти */
+    .table td {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .table td:hover {
+        transform: scale(1.05);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* Анімація для графіків */
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Стилі для легенди теплової карти */
+    .heatmap-legend {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1rem;
+        gap: 1rem;
+    }
+
+    .heatmap-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .heatmap-legend-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 3px;
+    }
+</style>

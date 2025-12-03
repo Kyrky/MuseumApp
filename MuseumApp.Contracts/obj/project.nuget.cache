@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "eDUpCK+IPSI=",
+  "success": true,
+  "projectFilePath": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\kyrky\\.nuget\\packages\\mediatr\\11.1.0\\mediatr.11.1.0.nupkg.sha512",
+    "C:\\Users\\kyrky\\.nuget\\packages\\mediatr.contracts\\1.0.1\\mediatr.contracts.1.0.1.nupkg.sha512"
+  ],
+  "logs": []
+}

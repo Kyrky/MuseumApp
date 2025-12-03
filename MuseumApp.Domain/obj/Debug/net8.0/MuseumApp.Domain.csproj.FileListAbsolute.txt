@@ -1,0 +1,11 @@
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\bin\Debug\net8.0\MuseumApp.Domain.deps.json
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\bin\Debug\net8.0\MuseumApp.Domain.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\bin\Debug\net8.0\MuseumApp.Domain.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.AssemblyInfoInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.AssemblyInfo.cs
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.csproj.CoreCompileInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\refint\MuseumApp.Domain.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\MuseumApp.Domain.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Domain\obj\Debug\net8.0\ref\MuseumApp.Domain.dll

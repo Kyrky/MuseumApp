@@ -1,0 +1,149 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Modern science background -->
+  <defs>
+    <linearGradient id="scienceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#E8F4F8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D1E7DD;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="moleculeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4169E1;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#1E90FF;stop-opacity:0.8" />
+    </linearGradient>
+    <pattern id="gridPattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20,0 L0,0 0,20" fill="none" stroke="#B0C4DE" stroke-width="0.5" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#scienceBg)"/>
+  <rect width="400" height="300" fill="url(#gridPattern)"/>
+
+  <!-- DNA double helix -->
+  <g transform="translate(80, 100)">
+    <!-- DNA backbone 1 -->
+    <path d="M-15,-40 Q-10,-30 -15,-20 Q-10,-10 -15,0 Q-10,10 -15,20 Q-10,30 -15,40"
+          fill="none" stroke="#DC143C" stroke-width="3" stroke-linecap="round"/>
+    <!-- DNA backbone 2 -->
+    <path d="M15,-40 Q10,-30 15,-20 Q10,-10 15,0 Q10,10 15,20 Q10,30 15,40"
+          fill="none" stroke="#4169E1" stroke-width="3" stroke-linecap="round"/>
+    <!-- Base pairs -->
+    <line x1="-15" y1="-35" x2="15" y2="-35" stroke="#228B22" stroke-width="2"/>
+    <line x1="-15" y1="-25" x2="15" y2="-25" stroke="#FF8C00" stroke-width="2"/>
+    <line x1="-15" y1="-15" x2="15" y2="-15" stroke="#DC143C" stroke-width="2"/>
+    <line x1="-15" y1="-5" x2="15" y2="-5" stroke="#9370DB" stroke-width="2"/>
+    <line x1="-15" y1="5" x2="15" y2="5" stroke="#20B2AA" stroke-width="2"/>
+    <line x1="-15" y1="15" x2="15" y2="15" stroke="#FF69B4" stroke-width="2"/>
+    <line x1="-15" y1="25" x2="15" y2="25" stroke="#32CD32" stroke-width="2"/>
+    <line x1="-15" y1="35" x2="15" y2="35" stroke="#FF6347" stroke-width="2"/>
+  </g>
+
+  <!-- Atom model -->
+  <g transform="translate(200, 120)">
+    <!-- Nucleus -->
+    <circle cx="0" cy="0" r="8" fill="#DC143C" stroke="#8B0000" stroke-width="1"/>
+    <circle cx="-2" cy="-1" r="2" fill="#4169E1" opacity="0.8"/>
+    <circle cx="1" cy="1" r="1.5" fill="#32CD32" opacity="0.8"/>
+    <circle cx="-1" cy="2" r="1" fill="#FFD700" opacity="0.8"/>
+    <!-- Electron orbits -->
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="none" stroke="#4169E1" stroke-width="2" opacity="0.6" transform="rotate(0)"/>
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="none" stroke="#4169E1" stroke-width="2" opacity="0.6" transform="rotate(60)"/>
+    <ellipse cx="0" cy="0" rx="35" ry="12" fill="none" stroke="#4169E1" stroke-width="2" opacity="0.6" transform="rotate(120)"/>
+    <!-- Electrons -->
+    <circle cx="35" cy="0" r="3" fill="#00CED1" stroke="#008B8B" stroke-width="1"/>
+    <circle cx="-17.5" cy="15" r="3" fill="#00CED1" stroke="#008B8B" stroke-width="1"/>
+    <circle cx="-17.5" cy="-15" r="3" fill="#00CED1" stroke="#008B8B" stroke-width="1"/>
+  </g>
+
+  <!-- Telescope -->
+  <g transform="translate(320, 140)">
+    <!-- Main tube -->
+    <rect x="-8" y="-40" width="16" height="60" fill="#708090" stroke="#2F4F4F" stroke-width="1" rx="2"/>
+    <!-- Objective lens -->
+    <ellipse cx="0" cy="20" rx="10" ry="4" fill="#87CEEB" stroke="#4682B4" stroke-width="1" opacity="0.8"/>
+    <!-- Eyepiece -->
+    <rect x="-6" y="-50" width="12" height="15" fill="#696969" stroke="#2F4F4F" stroke-width="1" rx="1"/>
+    <ellipse cx="0" cy="-50" rx="8" ry="3" fill="#87CEEB" stroke="#4682B4" stroke-width="1" opacity="0.8"/>
+    <!-- Focus knob -->
+    <circle cx="10" cy="-10" r="3" fill="#2F4F4F" stroke="#1C1C1C" stroke-width="1"/>
+    <!-- Mount -->
+    <rect x="-3" y="20" width="6" height="30" fill="#2F4F4F" stroke="#1C1C1C" stroke-width="1"/>
+    <!-- Base -->
+    <ellipse cx="0" cy="50" rx="12" ry="4" fill="#1C1C1C"/>
+  </g>
+
+  <!-- Molecular structure -->
+  <g transform="translate(150, 200)">
+    <!-- Carbon atoms -->
+    <circle cx="0" cy="0" r="6" fill="#2F2F2F" stroke="#1C1C1C" stroke-width="1"/>
+    <circle cx="20" cy="0" r="6" fill="#2F2F2F" stroke="#1C1C1C" stroke-width="1"/>
+    <circle cx="30" cy="17" r="6" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+    <circle cx="10" cy="17" r="6" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+    <circle cx="-15" cy="12" r="6" fill="#FF0000" stroke="#8B0000" stroke-width="1"/>
+    <!-- Chemical bonds -->
+    <line x1="0" y1="0" x2="20" y2="0" stroke="#2F2F2F" stroke-width="2"/>
+    <line x1="20" y1="0" x2="30" y2="17" stroke="#2F2F2F" stroke-width="2"/>
+    <line x1="30" y1="17" x2="10" y2="17" stroke="#2F2F2F" stroke-width="2"/>
+    <line x1="10" y1="17" x2="0" y2="0" stroke="#2F2F2F" stroke-width="2"/>
+    <line x1="0" y1="0" x2="-15" y2="12" stroke="#2F2F2F" stroke-width="2"/>
+    <!-- Double bond indicator -->
+    <line x1="18" y1="2" x2="28" y2="15" stroke="#2F2F2F" stroke-width="1"/>
+    <!-- Atom labels -->
+    <text x="0" y="3" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">C</text>
+    <text x="20" y="3" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">C</text>
+    <text x="30" y="20" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">O</text>
+    <text x="10" y="20" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">O</text>
+    <text x="-15" y="15" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">O</text>
+  </g>
+
+  <!-- Microscope -->
+  <g transform="translate(250, 210)">
+    <!-- Base -->
+    <rect x="-15" y="25" width="30" height="8" fill="#2F2F2F" stroke="#1C1C1C" stroke-width="1" rx="2"/>
+    <!-- Arm -->
+    <rect x="-3" y="-20" width="6" height="45" fill="#2F2F2F" stroke="#1C1C1C" stroke-width="1"/>
+    <!-- Stage -->
+    <rect x="-20" y="15" width="40" height="3" fill="#696969" stroke="#2F2F2F" stroke-width="1"/>
+    <!-- Eyepiece -->
+    <rect x="-5" y="-35" width="10" height="15" fill="#696969" stroke="#2F4F4F" stroke-width="1" rx="1"/>
+    <ellipse cx="0" cy="-35" rx="6" ry="2" fill="#87CEEB" stroke="#4682B4" stroke-width="1" opacity="0.8"/>
+    <!-- Objective lenses -->
+    <rect x="-8" y="5" width="16" height="8" fill="#696969" stroke="#2F4F4F" stroke-width="1" rx="1"/>
+    <circle cx="0" cy="9" r="3" fill="#87CEEB" stroke="#4682B4" stroke-width="1" opacity="0.8"/>
+    <!-- Focus knobs -->
+    <circle cx="12" cy="0" r="2" fill="#2F4F4F" stroke="#1C1C1C" stroke-width="1"/>
+    <circle cx="12" cy="8" r="2" fill="#2F4F4F" stroke="#1C1C1C" stroke-width="1"/>
+  </g>
+
+  <!-- Mathematical formula representation -->
+  <g transform="translate(200, 50)">
+    <rect x="-40" y="-15" width="80" height="30" fill="#FFF8DC" stroke="#D2B48C" stroke-width="1" rx="3"/>
+    <!-- E=mc² -->
+    <text x="0" y="0" text-anchor="middle" font-family="Times New Roman, serif" font-size="14" fill="#2F2F2F" font-style="italic">
+      E = mc<tspan baseline-shift="super" font-size="10">2</tspan>
+    </text>
+    <!-- Mathematical symbols -->
+    <text x="-30" y="5" font-family="serif" font-size="8" fill="#4169E1">∫</text>
+    <text x="25" y="5" font-family="serif" font-size="8" fill="#4169E1">∑</text>
+  </g>
+
+  <!-- Neural network nodes -->
+  <g transform="translate(100, 240) scale(0.8)">
+    <!-- Input layer -->
+    <circle cx="0" cy="0" r="4" fill="#4169E1" stroke="#1E3A8A" stroke-width="1"/>
+    <circle cx="0" cy="15" r="4" fill="#4169E1" stroke="#1E3A8A" stroke-width="1"/>
+    <circle cx="0" cy="30" r="4" fill="#4169E1" stroke="#1E3A8A" stroke-width="1"/>
+    <!-- Hidden layer -->
+    <circle cx="25" cy="7" r="4" fill="#32CD32" stroke="#228B22" stroke-width="1"/>
+    <circle cx="25" cy="22" r="4" fill="#32CD32" stroke="#228B22" stroke-width="1"/>
+    <!-- Output layer -->
+    <circle cx="50" cy="15" r="4" fill="#DC143C" stroke="#8B0000" stroke-width="1"/>
+    <!-- Connections -->
+    <line x1="4" y1="0" x2="21" y2="7" stroke="#D3D3D3" stroke-width="1"/>
+    <line x1="4" y1="15" x2="21" y2="7" stroke="#D3D3D3" stroke-width="1"/>
+    <line x1="4" y1="15" x2="21" y2="22" stroke="#D3D3D3" stroke-width="1"/>
+    <line x1="4" y1="30" x2="21" y2="22" stroke="#D3D3D3" stroke-width="1"/>
+    <line x1="29" y1="7" x2="46" y2="15" stroke="#D3D3D3" stroke-width="1"/>
+    <line x1="29" y1="22" x2="46" y2="15" stroke="#D3D3D3" stroke-width="1"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#2C3E50" font-weight="bold">Сучасна наука</text>
+</svg>

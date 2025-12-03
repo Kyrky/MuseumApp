@@ -1,0 +1,12 @@
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\bin\Debug\net8.0\MuseumApp.Contracts.deps.json
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\bin\Debug\net8.0\MuseumApp.Contracts.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\bin\Debug\net8.0\MuseumApp.Contracts.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.csproj.AssemblyReference.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.AssemblyInfoInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.AssemblyInfo.cs
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.csproj.CoreCompileInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\refint\MuseumApp.Contracts.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\MuseumApp.Contracts.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Contracts\obj\Debug\net8.0\ref\MuseumApp.Contracts.dll

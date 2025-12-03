@@ -1,0 +1,551 @@
+@{
+    ViewData["Title"] = "SQL Аналітика та Логи";
+    Layout = "_Layout";
+}
+
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="text-center">
+                <i class="fas fa-database me-2"></i>
+                SQL Аналітика та Логи Запитів
+            </h2>
+            <p class="text-center text-muted">
+                Моніторинг та аналіз виконання SQL-запитів в системі музею
+            </p>
+        </div>
+    </div>
+
+    <!-- Статистичні картки -->
+    <div class="row mb-4" id="statistics-cards">
+        <div class="col-md-3">
+            <div class="stats-card text-center">
+                <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                <h3 id="totalQueries" class="mb-1">-</h3>
+                <p class="text-muted mb-0">Всього запитів</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card text-center">
+                <i class="fas fa-clock fa-3x text-success mb-3"></i>
+                <h3 id="avgExecutionTime" class="mb-1">-</h3>
+                <p class="text-muted mb-0">Середній час (мс)</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card text-center">
+                <i class="fas fa-table fa-3x text-warning mb-3"></i>
+                <h3 id="totalTables" class="mb-1">-</h3>
+                <p class="text-muted mb-0">Задіяно таблиць</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stats-card text-center">
+                <i class="fas fa-layer-group fa-3x text-info mb-3"></i>
+                <h3 id="totalGroupBy" class="mb-1">-</h3>
+                <p class="text-muted mb-0">GROUP BY операцій</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контрольні кнопки -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="fas fa-gamepad me-2"></i>
+                        Демонстрація SQL-запитів
+                    </h5>
+                    <p class="card-text text-muted">
+                        Натисніть на кнопки нижче, щоб виконати різні типи SQL-запитів та побачити їх в логах
+                    </p>
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-primary w-100" onclick="testBasicQuery()">
+                                <i class="fas fa-search me-1"></i>Базовий SELECT
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-success w-100" onclick="testGroupByQuery()">
+                                <i class="fas fa-layer-group me-1"></i>GROUP BY
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-warning w-100" onclick="testJoinQuery()">
+                                <i class="fas fa-link me-1"></i>JOIN
+                            </button>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <button class="btn btn-info w-100" onclick="testStatsQuery()">
+                                <i class="fas fa-chart-bar me-1"></i>Статистика
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Вкладки з аналітикою -->
+    <div class="row">
+        <div class="col-12">
+            <ul class="nav nav-tabs" id="analyticsTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="recent-tab" data-bs-toggle="tab" data-bs-target="#recent" type="button" role="tab">
+                        <i class="fas fa-history me-1"></i>Останні запити
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="statistics-tab" data-bs-toggle="tab" data-bs-target="#statistics" type="button" role="tab">
+                        <i class="fas fa-chart-pie me-1"></i>Статистика
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="performance-tab" data-bs-toggle="tab" data-bs-target="#performance" type="button" role="tab">
+                        <i class="fas fa-tachometer-alt me-1"></i>Продуктивність
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="groupby-tab" data-bs-toggle="tab" data-bs-target="#groupby" type="button" role="tab">
+                        <i class="fas fa-layer-group me-1"></i>GROUP BY аналітика
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content" id="analyticsTabsContent">
+                <!-- Останні запити -->
+                <div class="tab-pane fade show active" id="recent" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="card-title mb-0">
+                                    <i class="fas fa-history me-2"></i>Останні SQL-запити
+                                </h5>
+                                <button class="btn btn-sm btn-outline-primary" onclick="loadRecentQueries()">
+                                    <i class="fas fa-sync-alt me-1"></i>Оновити
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover" id="recentQueriesTable">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>Час</th>
+                                            <th>Тип</th>
+                                            <th>Опис</th>
+                                            <th>Таблиця</th>
+                                            <th>Час виконання (мс)</th>
+                                            <th>Записів</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="recentQueriesBody">
+                                        <tr>
+                                            <td colspan="6" class="text-center">
+                                                <i class="fas fa-spinner fa-spin me-2"></i>Завантаження...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Статистика -->
+                <div class="tab-pane fade" id="statistics" role="tabpanel">
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-pie me-2"></i>Запити за типом
+                                    </h5>
+                                    <canvas id="queryTypeChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-database me-2"></i>Запити за таблицями
+                                    </h5>
+                                    <canvas id="tableChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Продуктивність -->
+                <div class="tab-pane fade" id="performance" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-tachometer-alt me-2"></i>Показники продуктивності
+                            </h5>
+                            <div id="performanceMetrics">
+                                <div class="text-center">
+                                    <i class="fas fa-spinner fa-spin me-2"></i>Завантаження даних...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GROUP BY аналітика -->
+                <div class="tab-pane fade" id="groupby" role="tabpanel">
+                    <div class="card mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-layer-group me-2"></i>GROUP BY операції
+                            </h5>
+                            <div id="groupbyAnalytics">
+                                <div class="text-center">
+                                    <i class="fas fa-spinner fa-spin me-2"></i>Завантаження даних...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Базові URL для API
+        const API_BASE = '/api/queryhistory';
+        const EXHIBITS_API = '/api/exhibits';
+        const DATABASE_DEMO_API = '/api/databasedemo';
+        const SEED_DATA_API = '/api/seeddata';
+
+        // Ініціалізація при завантаженні сторінки
+        $(document).ready(function() {
+            loadStatistics();
+            loadRecentQueries();
+            setupTabListeners();
+        });
+
+        // Налаштування слухачів для вкладок
+        function setupTabListeners() {
+            $('#statistics-tab').on('shown.bs.tab', function() {
+                loadStatisticsCharts();
+            });
+            $('#performance-tab').on('shown.bs.tab', function() {
+                loadPerformanceMetrics();
+            });
+            $('#groupby-tab').on('shown.bs.tab', function() {
+                loadGroupByAnalytics();
+            });
+        }
+
+        // Завантаження загальної статистики
+        async function loadStatistics() {
+            try {
+                const response = await fetch(`${API_BASE}/statistics`);
+                const data = await response.json();
+
+                if (data.Success && data.Data.TotalQueries > 0) {
+                    $('#totalQueries').text(data.Data.TotalQueries || 0);
+                    $('#avgExecutionTime').text(Math.round(data.Data.AverageExecutionTimeMs || 0));
+                    $('#totalTables').text(Object.keys(data.Data.QueriesByTable || {}).length);
+                    $('#totalGroupBy').text(Object.values(data.Data.QueriesByType || {})
+                        .filter(type => type.includes('GROUP')).reduce((a, b) => a + b, 0));
+                } else {
+                    // No data found, add placeholder data
+                    console.log('No statistics data found, adding placeholder data...');
+                    await addPlaceholderData();
+                    // Retry loading statistics after adding placeholder data
+                    setTimeout(loadStatistics, 500);
+                }
+            } catch (error) {
+                console.error('Помилка завантаження статистики:', error);
+                // Try to add placeholder data as fallback
+                await addPlaceholderData();
+                setTimeout(loadStatistics, 500);
+            }
+        }
+
+        // Додавання placeholder даних
+        async function addPlaceholderData() {
+            try {
+                const response = await fetch(`${SEED_DATA_API}/add-placeholder`);
+                const data = await response.json();
+                if (data.Message) {
+                    console.log(data.Message);
+                }
+            } catch (error) {
+                console.error('Error adding placeholder data:', error);
+            }
+        }
+
+        // Завантаження останніх запитів
+        async function loadRecentQueries() {
+            try {
+                $('#recentQueriesBody').html('<tr><td colspan="6" class="text-center"><i class="fas fa-spinner fa-spin me-2"></i>Завантаження...</td></tr>');
+
+                const response = await fetch(`${API_BASE}?pageSize=50`);
+                const data = await response.json();
+
+                if (data.Success && data.Data.length > 0) {
+                    const tbody = $('#recentQueriesBody');
+                    tbody.empty();
+
+                    data.Data.forEach(query => {
+                        const time = new Date(query.ExecutedAt).toLocaleString('uk-UA');
+                        const timeClass = query.ExecutionTimeMs > 1000 ? 'text-danger' :
+                                        query.ExecutionTimeMs > 500 ? 'text-warning' : 'text-success';
+
+                        tbody.append(`
+                            <tr>
+                                <td><small>${time}</small></td>
+                                <td><span class="badge bg-primary">${query.QueryType}</span></td>
+                                <td><small>${query.QueryText}</small></td>
+                                <td><code>${query.TableName}</code></td>
+                                <td class="${timeClass}">${query.ExecutionTimeMs}мс</td>
+                                <td>${query.AffectedRows}</td>
+                            </tr>
+                        `);
+                    });
+                } else {
+                    $('#recentQueriesBody').html('<tr><td colspan="6" class="text-center text-muted">Немає даних</td></tr>');
+                }
+            } catch (error) {
+                console.error('Помилка завантаження запитів:', error);
+                $('#recentQueriesBody').html('<tr><td colspan="6" class="text-center text-danger">Помилка завантаження</td></tr>');
+            }
+        }
+
+        // Функції тестування SQL-запитів
+        async function testBasicQuery() {
+            try {
+                await fetch(`${EXHIBITS_API}`);
+                showNotification('Базовий SELECT запит виконано!', 'success');
+                setTimeout(() => {
+                    loadRecentQueries();
+                    loadStatistics();
+                }, 1000);
+            } catch (error) {
+                showNotification('Помилка виконання запиту', 'error');
+            }
+        }
+
+        async function testGroupByQuery() {
+            try {
+                await fetch(`${DATABASE_DEMO_API}/groupby-category`);
+                showNotification('GROUP BY запит виконано!', 'success');
+                setTimeout(() => {
+                    loadRecentQueries();
+                    loadStatistics();
+                }, 1000);
+            } catch (error) {
+                // Якщо DatabaseDemoController не доступний, використовуємо reports
+                try {
+                    await fetch('/admin/reports');
+                    showNotification('GROUP BY запит виконано через звіти!', 'success');
+                    setTimeout(() => {
+                        loadRecentQueries();
+                        loadStatistics();
+                    }, 1000);
+                } catch (reportError) {
+                    showNotification('Помилка виконання GROUP BY запиту', 'error');
+                }
+            }
+        }
+
+        async function testJoinQuery() {
+            try {
+                await fetch(`${DATABASE_DEMO_API}/join-demo`);
+                showNotification('JOIN запит виконано!', 'success');
+                setTimeout(() => {
+                    loadRecentQueries();
+                    loadStatistics();
+                }, 1000);
+            } catch (error) {
+                showNotification('Помилка виконання JOIN запиту', 'error');
+            }
+        }
+
+        async function testStatsQuery() {
+            try {
+                await fetch(`${DATABASE_DEMO_API}/statistical-functions`);
+                showNotification('Статистичний запит виконано!', 'success');
+                setTimeout(() => {
+                    loadRecentQueries();
+                    loadStatistics();
+                }, 1000);
+            } catch (error) {
+                showNotification('Помилка виконання статистичного запиту', 'error');
+            }
+        }
+
+        // Завантаження графіків статистики
+        async function loadStatisticsCharts() {
+            try {
+                const response = await fetch(`${API_BASE}/statistics`);
+                const data = await response.json();
+
+                if (data.Success) {
+                    const stats = data.Data;
+
+                    // Графік типів запитів
+                    const typeCtx = document.getElementById('queryTypeChart').getContext('2d');
+                    new Chart(typeCtx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: Object.keys(stats.QueriesByType || {}),
+                            datasets: [{
+                                data: Object.values(stats.QueriesByType || {}),
+                                backgroundColor: [
+                                    '#007bff', '#28a745', '#ffc107', '#dc3545', '#6c757d'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: {
+                                legend: { position: 'bottom' }
+                            }
+                        }
+                    });
+
+                    // Графік таблиць
+                    const tableCtx = document.getElementById('tableChart').getContext('2d');
+                    new Chart(tableCtx, {
+                        type: 'bar',
+                        data: {
+                            labels: Object.keys(stats.QueriesByTable || {}),
+                            datasets: [{
+                                label: 'Кількість запитів',
+                                data: Object.values(stats.QueriesByTable || {}),
+                                backgroundColor: '#17a2b8'
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: { beginAtZero: true }
+                            }
+                        }
+                    });
+                }
+            } catch (error) {
+                console.error('Помилка завантаження графіків:', error);
+            }
+        }
+
+        // Завантаження метрик продуктивності
+        async function loadPerformanceMetrics() {
+            try {
+                const response = await fetch(`${API_BASE}/performance-metrics`);
+                const data = await response.json();
+
+                if (data.Success) {
+                    const metrics = data.Data;
+                    $('#performanceMetrics').html(`
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Загальні показники</h6>
+                                <ul class="list-group">
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Всього запитів:</span>
+                                        <strong>${metrics.Overall.TotalQueries}</strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Середній час виконання:</span>
+                                        <strong>${Math.round(metrics.Overall.AverageExecutionTime)}мс</strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Запитів за секунду:</span>
+                                        <strong>${metrics.Overall.QueriesPerSecond}</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Аналіз продуктивності</h6>
+                                <ul class="list-group">
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Швидкі запити (&lt;100мс):</span>
+                                        <strong class="text-success">${metrics.Performance.FastQueriesPercentage}%</strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Повільні запити (&gt;1000мс):</span>
+                                        <strong class="text-danger">${metrics.Performance.SlowQueriesPercentage}%</strong>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between">
+                                        <span>Максимальний час:</span>
+                                        <strong>${metrics.Performance.MaxExecutionTime}мс</strong>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    `);
+                }
+            } catch (error) {
+                console.error('Помилка завантаження метрик:', error);
+                $('#performanceMetrics').html('<div class="text-center text-danger">Помилка завантаження даних</div>');
+            }
+        }
+
+        // Завантаження GROUP BY аналітики
+        async function loadGroupByAnalytics() {
+            try {
+                const response = await fetch(`${API_BASE}/groupby-summary`);
+                const data = await response.json();
+
+                if (data.Success) {
+                    const groupByData = data.Data;
+                    let html = '<div class="table-responsive"><table class="table table-striped"><thead><tr>';
+                    html += '<th>GROUP BY поле</th><th>Кількість запитів</th><th>Відсоток</th><th>Прогрес</th></tr></thead><tbody>';
+
+                    groupByData.forEach(item => {
+                        html += `
+                            <tr>
+                                <td><code>${item.GroupByField}</code></td>
+                                <td>${item.QueryCount}</td>
+                                <td>${item.Percentage}%</td>
+                                <td>
+                                    <div class="progress" style="height: 20px;">
+                                        <div class="progress-bar" style="width: ${item.Percentage}%"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+
+                    html += '</tbody></table></div>';
+
+                    if (groupByData.length === 0) {
+                        html = '<div class="text-center text-muted">Немає GROUP BY операцій</div>';
+                    }
+
+                    $('#groupbyAnalytics').html(html);
+                }
+            } catch (error) {
+                console.error('Помилка завантаження GROUP BY аналітики:', error);
+                $('#groupbyAnalytics').html('<div class="text-center text-danger">Помилка завантаження даних</div>');
+            }
+        }
+
+        // Показ сповіщень
+        function showNotification(message, type) {
+            const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle';
+
+            const alert = `
+                <div class="alert ${alertClass} alert-dismissible fade show" role="alert">
+                    <i class="fas ${icon} me-2"></i>${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+
+            $('body').prepend(alert);
+
+            setTimeout(() => {
+                $('.alert').alert('close');
+            }, 3000);
+        }
+    </script>
+}

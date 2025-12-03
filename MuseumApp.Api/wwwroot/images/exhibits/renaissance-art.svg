@@ -1,0 +1,151 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Renaissance art background -->
+  <defs>
+    <linearGradient id="renaissanceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F5DC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFE4B5;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="goldGradient">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#DAA520;stop-opacity:1" />
+    </radialGradient>
+    <pattern id="frescoTexture" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#F5E6D3"/>
+      <circle cx="5" cy="5" r="0.5" fill="#D2B48C" opacity="0.3"/>
+      <circle cx="15" cy="15" r="0.7" fill="#DEB887" opacity="0.4"/>
+      <circle cx="10" cy="8" r="0.6" fill="#D2B48C" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#renaissanceBg)"/>
+  <rect width="400" height="300" fill="url(#frescoTexture)" opacity="0.3"/>
+
+  <!-- Renaissance frame -->
+  <rect x="10" y="10" width="380" height="280" fill="none" stroke="#8B4513" stroke-width="4"/>
+  <rect x="20" y="20" width="360" height="260" fill="none" stroke="#DAA520" stroke-width="2"/>
+
+  <!-- Mona Lisa style portrait -->
+  <g transform="translate(100, 120)">
+    <!-- Face -->
+    <ellipse cx="0" cy="0" rx="25" ry="30" fill="#FDBCB4" stroke="#8B7355" stroke-width="1"/>
+    <!-- Eyes -->
+    <ellipse cx="-8" cy="-8" rx="5" ry="3" fill="#4A4A4A"/>
+    <ellipse cx="8" cy="-8" rx="5" ry="3" fill="#4A4A4A"/>
+    <circle cx="-6" cy="-8" r="2" fill="#2F2F2F"/>
+    <circle cx="10" cy="-8" r="2" fill="#2F2F2F"/>
+    <!-- Nose -->
+    <path d="M0,-5 L-3,5 L3,5 Z" fill="#F4A460" stroke="#8B7355" stroke-width="0.5"/>
+    <!-- Mouth (Mona Lisa smile) -->
+    <path d="M-8,8 Q0,12 8,8" stroke="#8B4513" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <!-- Hair -->
+    <path d="M-25,-20 Q-30,-10 -25,10 Q-20,5 -15,0" fill="#4A2C17" opacity="0.8"/>
+    <path d="M25,-20 Q30,-10 25,10 Q20,5 15,0" fill="#4A2C17" opacity="0.8"/>
+    <path d="M-20,-30 Q0,-35 20,-30 Q15,-20 10,-15" fill="#4A2C17" opacity="0.8"/>
+    <!-- Veil -->
+    <path d="M-15,-15 Q0,-20 15,-15 Q20,-5 15,5" fill="#FFF8DC" opacity="0.6" stroke="#F5DEB3" stroke-width="0.5"/>
+  </g>
+
+  <!-- Renaissance angel with wings -->
+  <g transform="translate(250, 100)">
+    <!-- Angel body -->
+    <ellipse cx="0" cy="10" rx="18" ry="25" fill="#FDBCB4" stroke="#8B7355" stroke-width="1"/>
+    <!-- Angel head -->
+    <circle cx="0" cy="-10" r="12" fill="#FDBCB4" stroke="#8B7355" stroke-width="1"/>
+    <!-- Halo -->
+    <circle cx="0" cy="-25" r="8" fill="none" stroke="#FFD700" stroke-width="3"/>
+    <!-- Wings -->
+    <ellipse cx="-20" cy="5" rx="25" ry="15" fill="#FFF8DC" stroke="#F5DEB3" stroke-width="1" transform="rotate(-20 -20 5)"/>
+    <ellipse cx="20" cy="5" rx="25" ry="15" fill="#FFF8DC" stroke="#F5DEB3" stroke-width="1" transform="rotate(20 20 5)"/>
+    <!-- Wing feathers -->
+    <line x1="-35" y1="0" x2="-25" y2="0" stroke="#F5DEB3" stroke-width="0.5"/>
+    <line x1="-35" y1="5" x2="-25" y2="5" stroke="#F5DEB3" stroke-width="0.5"/>
+    <line x1="-35" y1="10" x2="-25" y2="10" stroke="#F5DEB3" stroke-width="0.5"/>
+    <line x1="25" y1="0" x2="35" y2="0" stroke="#F5DEB3" stroke-width="0.5"/>
+    <line x1="25" y1="5" x2="35" y2="5" stroke="#F5DEB3" stroke-width="0.5"/>
+    <line x1="25" y1="10" x2="35" y2="10" stroke="#F5DEB3" stroke-width="0.5"/>
+    <!-- Robe -->
+    <path d="M-15,5 Q-10,30 0,35 Q10,30 15,5" fill="#8B4513" stroke="#654321" stroke-width="1"/>
+  </g>
+
+  <!-- Renaissance harp/lyre -->
+  <g transform="translate(80, 200)">
+    <!-- Harp frame -->
+    <path d="M0,-30 Q-15,-20 -15,0 Q-15,20 0,30 Q10,20 10,0 Q10,-20 0,-30 Z"
+          fill="none" stroke="#8B4513" stroke-width="3"/>
+    <!-- Sound box -->
+    <ellipse cx="0" cy="25" rx="12" ry="8" fill="#DEB887" stroke="#8B4513" stroke-width="2"/>
+    <!-- Strings -->
+    <line x1="-12" y1="-25" x2="-5" y2="25" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="-8" y1="-27" x2="-2" y2="25" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="-4" y1="-28" x2="1" y2="25" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="0" y1="-28" x2="4" y2="25" stroke="#FFD700" stroke-width="0.5"/>
+    <line x1="4" y1="-27" x2="7" y2="25" stroke="#FFD700" stroke-width="0.5"/>
+    <!-- Decorative column -->
+    <rect x="-2" y="-30" width="4" height="10" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+  </g>
+
+  <!-- Renaissance book with illuminations -->
+  <g transform="translate(250, 200)">
+    <!-- Book cover -->
+    <rect x="-30" y="-25" width="60" height="50" fill="#8B4513" stroke="#654321" stroke-width="2" rx="2"/>
+    <rect x="-28" y="-23" width="56" height="46" fill="#D2691E" stroke="#A0522D" stroke-width="1"/>
+    <!-- Gold central decoration -->
+    <circle cx="0" cy="0" r="12" fill="url(#goldGradient)" stroke="#B8860B" stroke-width="1"/>
+    <path d="M-8,-8 Q0,-12 8,-8 Q12,0 8,8 Q0,12 -8,8 Q-12,0 -8,-8 Z"
+          fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <!-- Corner illuminations -->
+    <g transform="translate(-18, -18)">
+      <path d="M0,0 Q5,-3 3,-5 L5,-3 Q3,0 0,0" fill="#FFD700"/>
+      <circle cx="2" cy="-2" r="1" fill="#DC143C"/>
+    </g>
+    <g transform="translate(18, -18)">
+      <path d="M0,0 Q-5,-3 -3,-5 L-5,-3 Q-3,0 0,0" fill="#FFD700"/>
+      <circle cx="-2" cy="-2" r="1" fill="#DC143C"/>
+    </g>
+    <g transform="translate(-18, 18)">
+      <path d="M0,0 Q5,3 3,5 L5,3 Q3,0 0,0" fill="#FFD700"/>
+      <circle cx="2" cy="2" r="1" fill="#DC143C"/>
+    </g>
+    <g transform="translate(18, 18)">
+      <path d="M0,0 Q-5,3 -3,5 L-5,3 Q-3,0 0,0" fill="#FFD700"/>
+      <circle cx="-2" cy="2" r="1" fill="#DC143C"/>
+    </g>
+    <!-- Book spine -->
+    <rect x="-3" y="-25" width="6" height="50" fill="#654321"/>
+  </g>
+
+  <!-- Renaissance decorative putto (cherub) -->
+  <g transform="translate(180, 50) scale(0.6)">
+    <!-- Baby body -->
+    <ellipse cx="0" cy="10" rx="20" ry="25" fill="#FDBCB4" stroke="#8B7355" stroke-width="1"/>
+    <!-- Baby head -->
+    <circle cx="0" cy="-10" r="15" fill="#FDBCB4" stroke="#8B7355" stroke-width="1"/>
+    <!-- Small wings -->
+    <ellipse cx="-18" cy="0" rx="15" ry="8" fill="#FFF8DC" stroke="#F5DEB3" stroke-width="1" transform="rotate(-30 -18 0)"/>
+    <ellipse cx="18" cy="0" rx="15" ry="8" fill="#FFF8DC" stroke="#F5DEB3" stroke-width="1" transform="rotate(30 18 0)"/>
+    <!-- Halo -->
+    <circle cx="0" cy="-30" r="6" fill="none" stroke="#FFD700" stroke-width="2"/>
+    <!-- Innocent face -->
+    <circle cx="-5" cy="-10" r="1.5" fill="#4A4A4A"/>
+    <circle cx="5" cy="-10" r="1.5" fill="#4A4A4A"/>
+    <path d="M-3,-2 Q0,0 3,-2" stroke="#8B4513" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- Renaissance compass/divider -->
+  <g transform="translate(320, 220)">
+    <!-- Main compass body -->
+    <line x1="-20" y1="0" x2="0" y2="-30" stroke="#2F2F2F" stroke-width="3" stroke-linecap="round"/>
+    <line x1="20" y1="0" x2="0" y2="-30" stroke="#2F2F2F" stroke-width="3" stroke-linecap="round"/>
+    <!-- Compass point -->
+    <circle cx="0" cy="0" r="4" fill="#2F2F2F"/>
+    <!-- Sharp point -->
+    <path d="M-20,0 L-18,5 L-22,5 Z" fill="#2F2F2F"/>
+    <!-- Pencil point -->
+    <rect x="18" y="-2" width="4" height="8" fill="#DEB887" stroke="#8B4513" stroke-width="1"/>
+    <path d="M18,6 L20,10 L22,6 Z" fill="#2F2F2F"/>
+    <!-- Adjustment wheel -->
+    <circle cx="0" cy="0" r="6" fill="none" stroke="#8B4513" stroke-width="2"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B4513" font-weight="bold">Відродження</text>
+</svg>

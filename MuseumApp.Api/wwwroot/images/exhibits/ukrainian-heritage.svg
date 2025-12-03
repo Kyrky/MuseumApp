@@ -1,0 +1,122 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ukrainian heritage background -->
+  <defs>
+    <linearGradient id="ukraineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0057B7;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0057B7;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="vyshyvankaPattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#FFF8DC"/>
+      <circle cx="10" cy="10" r="3" fill="#DC143C" opacity="0.6"/>
+      <circle cx="30" cy="10" r="3" fill="#DC143C" opacity="0.6"/>
+      <circle cx="10" cy="30" r="3" fill="#DC143C" opacity="0.6"/>
+      <circle cx="30" cy="30" r="3" fill="#DC143C" opacity="0.6"/>
+      <path d="M10,5 L15,15 L5,15 Z" fill="#FF6347" opacity="0.4"/>
+      <path d="M30,5 L35,15 L25,15 Z" fill="#FF6347" opacity="0.4"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#ukraineGradient)" opacity="0.2"/>
+  <rect width="400" height="300" fill="url(#vyshyvankaPattern)" opacity="0.3"/>
+
+  <!-- Trypillian culture symbols -->
+  <g transform="translate(80, 120)">
+    <!-- Trypillian vessel -->
+    <ellipse cx="0" cy="20" rx="35" ry="25" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+    <ellipse cx="0" cy="15" rx="32" ry="20" fill="#DEB887" stroke="#D2691E" stroke-width="1"/>
+    <!-- Ornamental bands -->
+    <rect x="-35" y="5" width="70" height="8" fill="#DC143C" opacity="0.8"/>
+    <rect x="-35" y="25" width="70" height="8" fill="#FFD700" opacity="0.8"/>
+    <!-- Geometric patterns -->
+    <path d="M-25,10 L-20,5 L-15,10 L-20,15 Z" fill="#FFF8DC"/>
+    <path d="M-5,10 L0,5 L5,10 L0,15 Z" fill="#FFF8DC"/>
+    <path d="M15,10 L20,5 L25,10 L20,15 Z" fill="#FFF8DC"/>
+  </g>
+
+  <!-- Scythian gold deer -->
+  <g transform="translate(200, 100)">
+    <!-- Deer body -->
+    <ellipse cx="0" cy="0" rx="40" ry="20" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+    <!-- Deer head -->
+    <ellipse cx="-25" cy="-15" rx="15" ry="12" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <!-- Antlers -->
+    <path d="M-30,-25 Q-35,-35 -30,-40" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M-20,-25 Q-18,-35 -15,-40" stroke="#FFD700" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="-30" cy="-40" r="2" fill="#FFD700"/>
+    <circle cx="-15" cy="-40" r="2" fill="#FFD700"/>
+    <!-- Legs -->
+    <rect x="-20" y="15" width="4" height="25" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <rect x="-10" y="15" width="4" height="25" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <rect x="5" y="15" width="4" height="25" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <rect x="15" y="15" width="4" height="25" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <!-- Decorative patterns -->
+    <circle cx="0" cy="0" r="3" fill="#DC143C"/>
+    <circle cx="-15" cy="-5" r="2" fill="#DC143C"/>
+    <circle cx="15" cy="-5" r="2" fill="#DC143C"/>
+  </g>
+
+  <!-- Ukrainian vyshyvanka shirt -->
+  <g transform="translate(320, 140)">
+    <!-- Shirt body -->
+    <path d="M0,-30 C-25,-30 -30,0 -30,25 L30,25 C30,0 25,-30 0,-30 Z" fill="#FFF8DC" stroke="#D2691E" stroke-width="1"/>
+    <!-- Collar -->
+    <path d="M-8,-30 C-8,-35 -8,-40 0,-40 C8,-40 8,-35 8,-30" fill="#FFD700" stroke="#DAA520" stroke-width="1"/>
+    <!-- Embroidered patterns -->
+    <circle cx="-15" cy="-15" r="4" fill="#DC143C" opacity="0.7"/>
+    <circle cx="15" cy="-15" r="4" fill="#DC143C" opacity="0.7"/>
+    <circle cx="0" cy="-5" r="5" fill="#0057B7" opacity="0.7"/>
+    <!-- Geometric embroidery -->
+    <path d="M-20,5 L-15,0 L-10,5 L-15,10 Z" fill="#FF6347" opacity="0.6"/>
+    <path d="M10,5 L15,0 L20,5 L15,10 Z" fill="#FF6347" opacity="0.6"/>
+    <!-- Sleeves -->
+    <path d="M-30,-15 Q-40,-10 -35,10 L-25,10 Q-20,-10 -25,-15" fill="#FFF8DC" stroke="#D2691E" stroke-width="1"/>
+    <path d="M30,-15 Q40,-10 35,10 L25,10 Q20,-10 25,-15" fill="#FFF8DC" stroke="#D2691E" stroke-width="1"/>
+  </g>
+
+  <!-- Cossack cross -->
+  <g transform="translate(200, 220)">
+    <path d="M0,-30 L0,30 M-25,0 L25,0" stroke="#8B4513" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="12" fill="none" stroke="#DC143C" stroke-width="3"/>
+    <circle cx="0" cy="0" r="5" fill="#FFD700"/>
+    <!-- Decorative corners -->
+    <path d="M-5,-25 L5,-25 L5,-15 L-5,-15 Z" fill="#0057B7" opacity="0.7"/>
+    <path d="M-5,15 L5,15 L5,25 L-5,25 Z" fill="#0057B7" opacity="0.7"/>
+    <path d="M-20,-5 L-25,-5 L-25,5 L-20,5 Z" fill="#0057B7" opacity="0.7"/>
+    <path d="M20,-5 L25,-5 L25,5 L20,5 Z" fill="#0057B7" opacity="0.7"/>
+  </g>
+
+  <!-- Peresopnytsia Gospel decorative element -->
+  <g transform="translate(80, 200)">
+    <rect x="-25" y="-30" width="50" height="60" fill="#8B4513" stroke="#654321" stroke-width="2" rx="3"/>
+    <rect x="-22" y="-27" width="44" height="54" fill="#F5DEB3" stroke="#D2691E" stroke-width="1"/>
+    <!-- Book decoration -->
+    <circle cx="0" cy="0" r="8" fill="none" stroke="#DC143C" stroke-width="2"/>
+    <path d="M-8,0 L8,0 M0,-8 L0,8" stroke="#FFD700" stroke-width="2"/>
+    <!-- Ornamental corners -->
+    <path d="M-15,-20 Q-10,-25 -5,-20" stroke="#DC143C" stroke-width="2" fill="none"/>
+    <path d="M15,-20 Q10,-25 5,-20" stroke="#DC143C" stroke-width="2" fill="none"/>
+    <path d="M-15,20 Q-10,25 -5,20" stroke="#DC143C" stroke-width="2" fill="none"/>
+    <path d="M15,20 Q10,25 5,20" stroke="#DC143C" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Kalyna (guelder-rose) - national symbol -->
+  <g transform="translate(200, 50)">
+    <!-- Berries -->
+    <circle cx="0" cy="0" r="6" fill="#DC143C"/>
+    <circle cx="-8" cy="-8" r="5" fill="#DC143C"/>
+    <circle cx="8" cy="-8" r="5" fill="#DC143C"/>
+    <circle cx="-10" cy="8" r="5" fill="#DC143C"/>
+    <circle cx="10" cy="8" r="5" fill="#DC143C"/>
+    <!-- Leaves -->
+    <ellipse cx="-15" cy="-15" rx="8" ry="4" fill="#228B22" transform="rotate(-45 -15 -15)"/>
+    <ellipse cx="15" cy="-15" rx="8" ry="4" fill="#228B22" transform="rotate(45 15 -15)"/>
+    <ellipse cx="-15" cy="15" rx="8" ry="4" fill="#228B22" transform="rotate(45 -15 15)"/>
+    <ellipse cx="15" cy="15" rx="8" ry="4" fill="#228B22" transform="rotate(-45 15 15)"/>
+    <!-- Berries highlights -->
+    <circle cx="-2" cy="-2" r="1.5" fill="#FF6347" opacity="0.7"/>
+    <circle cx="2" cy="2" r="1" fill="#FF6347" opacity="0.7"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#0057B7" font-weight="bold">Українська спадщина</text>
+</svg>

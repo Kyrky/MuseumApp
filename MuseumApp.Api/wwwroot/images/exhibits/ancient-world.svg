@@ -1,0 +1,81 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Ancient scroll background -->
+  <defs>
+    <linearGradient id="ancientBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5E6D3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8D5C4;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="papyrusTexture" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+      <rect width="100" height="100" fill="#F5E6D3"/>
+      <circle cx="20" cy="20" r="1" fill="#D4A574" opacity="0.3"/>
+      <circle cx="60" cy="40" r="1.5" fill="#C19A6B" opacity="0.2"/>
+      <circle cx="80" cy="80" r="1" fill="#D4A574" opacity="0.4"/>
+      <circle cx="30" cy="70" r="1.2" fill="#C19A6B" opacity="0.3"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="300" fill="url(#ancientBg)"/>
+  <rect width="400" height="300" fill="url(#papyrusTexture)" opacity="0.5"/>
+
+  <!-- Greek column -->
+  <g transform="translate(80, 120)">
+    <!-- Base -->
+    <rect x="-15" y="80" width="30" height="20" fill="#8B7355" stroke="#6B5D4F" stroke-width="1"/>
+    <!-- Column shaft -->
+    <rect x="-12" y="0" width="24" height="80" fill="#D4A574" stroke="#A0826D" stroke-width="1"/>
+    <!-- Vertical flutes -->
+    <line x1="-8" y1="5" x2="-8" y2="75" stroke="#A0826D" stroke-width="0.5"/>
+    <line x1="-4" y1="5" x2="-4" y2="75" stroke="#A0826D" stroke-width="0.5"/>
+    <line x1="0" y1="5" x2="0" y2="75" stroke="#A0826D" stroke-width="0.5"/>
+    <line x1="4" y1="5" x2="4" y2="75" stroke="#A0826D" stroke-width="0.5"/>
+    <line x1="8" y1="5" x2="8" y2="75" stroke="#A0826D" stroke-width="0.5"/>
+    <!-- Capital -->
+    <ellipse cx="0" cy="0" rx="18" ry="8" fill="#E5D4A1" stroke="#C19A6B" stroke-width="1"/>
+    <path d="M-20,0 Q-15,-10 -10,-8 L10,-8 Q15,-10 20,0" fill="#E5D4A1" stroke="#C19A6B" stroke-width="1"/>
+    <!-- Abacus -->
+    <rect x="-22" y="-12" width="44" height="4" fill="#D4A574" stroke="#A0826D" stroke-width="1"/>
+  </g>
+
+  <!-- Egyptian pyramid -->
+  <g transform="translate(200, 180)">
+    <!-- Base -->
+    <path d="M-60,40 L60,40 L40,20 Z" fill="#C19A6B" stroke="#8B7355" stroke-width="1"/>
+    <!-- Main pyramid -->
+    <path d="M0,-60 L-60,40 L60,40 Z" fill="#E5D4A1" stroke="#C19A6B" stroke-width="2"/>
+    <!-- Pyramid blocks -->
+    <path d="M0,-60 L-45,20 L-30,20 Z" fill="#D4A574" stroke="#A0826D" stroke-width="0.5"/>
+    <path d="M0,-60 L30,20 L45,20 Z" fill="#D4A574" stroke="#A0826D" stroke-width="0.5"/>
+    <path d="M0,-60 L-15,5 L0,5 Z" fill="#E5D4A1" stroke="#C19A6B" stroke-width="0.5"/>
+    <path d="M0,-60 L0,5 L15,5 Z" fill="#D4A574" stroke="#A0826D" stroke-width="0.5"/>
+    <!-- Hieroglyphs -->
+    <text x="0" y="25" text-anchor="middle" font-family="serif" font-size="8" fill="#8B7355">𓂀𓂋𓊖</text>
+  </g>
+
+  <!-- Roman aqueduct arch -->
+  <g transform="translate(320, 140)">
+    <!-- Piers -->
+    <rect x="-8" y="40" width="16" height="60" fill="#8B7355" stroke="#6B5D4F" stroke-width="1"/>
+    <rect x="32" y="40" width="16" height="60" fill="#8B7355" stroke="#6B5D4F" stroke-width="1"/>
+    <!-- Arch -->
+    <path d="M-8,40 Q20,0 48,40" fill="none" stroke="#A0826D" stroke-width="3"/>
+    <path d="M-5,40 Q20,5 45,40" fill="none" stroke="#D4A574" stroke-width="2"/>
+    <!-- Water channel -->
+    <rect x="-10" y="30" width="58" height="8" fill="#4682B4" opacity="0.6" stroke="#5F9EA0" stroke-width="1"/>
+    <!-- Top -->
+    <rect x="-12" y="25" width="62" height="5" fill="#A0826D" stroke="#8B7355" stroke-width="1"/>
+  </g>
+
+  <!-- Decorative laurel wreath -->
+  <g transform="translate(200, 60)">
+    <ellipse cx="0" cy="0" rx="40" ry="15" fill="none" stroke="#228B22" stroke-width="2" opacity="0.8"/>
+    <!-- Laurel leaves -->
+    <path d="M-30,-5 Q-35,-10 -30,-12 Q-25,-10 -20,-8" fill="#228B22" opacity="0.7"/>
+    <path d="M-20,-8 Q-25,-13 -20,-15 Q-15,-13 -10,-11" fill="#228B22" opacity="0.7"/>
+    <path d="M-10,-11 Q-15,-16 -10,-18 Q-5,-16 0,-14" fill="#228B22" opacity="0.7"/>
+    <path d="M10,-11 Q5,-16 10,-18 Q15,-16 20,-14" fill="#228B22" opacity="0.7"/>
+    <path d="M20,-8 Q15,-13 20,-15 Q25,-13 30,-11" fill="#228B22" opacity="0.7"/>
+    <path d="M30,-5 Q25,-10 30,-12 Q35,-10 40,-8" fill="#228B22" opacity="0.7"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B4513" font-weight="bold">Давній світ</text>
+</svg>

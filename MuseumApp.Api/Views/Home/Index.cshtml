@@ -1,0 +1,195 @@
+@model IEnumerable<MuseumApp.Contracts.Exhibits.ExhibitResponse>
+@{
+    ViewData["Title"] = "Головна сторінка";
+
+    string GetDefaultImage(string category)
+    {
+        string baseUrl = "/images/exhibits/";
+        return category switch
+        {
+            "Археология" or "Археологія" => baseUrl + "archaeology.svg",
+            "Искусство" => baseUrl + "art.svg",
+            "История" => baseUrl + "history.svg",
+            "Наука" => baseUrl + "science.svg",
+            "Культура" => baseUrl + "culture.svg",
+            "Природа" => baseUrl + "default.svg",
+            "Техника" => baseUrl + "default.svg",
+            "Этнография" => baseUrl + "default.svg",
+            "Нумизматика" => baseUrl + "default.svg",
+            "Оружие" => baseUrl + "default.svg",
+            "Ювелирные изделия" => baseUrl + "default.svg",
+            "Керамика" => baseUrl + "default.svg",
+            "Скульптура" => baseUrl + "default.svg",
+            "Живопись" => baseUrl + "art.svg",
+            "Фотография" => baseUrl + "default.svg",
+            _ => baseUrl + "default.svg"
+        };
+    }
+
+    string GetCategoryIcon(string category)
+    {
+        return category switch
+        {
+            "Археология" => "fa-monument",
+            "Искусство" => "fa-palette",
+            "История" => "fa-hourglass-half",
+            "Наука" => "fa-flask",
+            "Культура" => "fa-theater-masks",
+            "Природа" => "fa-leaf",
+            "Техника" => "fa-cogs",
+            "Этнография" => "fa-globe-americas",
+            "Нумизматика" => "fa-coins",
+            "Оружие" => "fa-shield-alt",
+            "Ювелирные изделия" => "fa-gem",
+            "Керамика" => "fa-vase",
+            "Скульптура" => "fa-chess-rook",
+            "Живопись" => "fa-paint-brush",
+            "Фотография" => "fa-camera",
+            _ => "fa-layer-group"
+        };
+    }
+}
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="stats-card">
+            <div class="row text-center">
+                <div class="col-md-12">
+                    <div class="text-success">
+                        <i class="fas fa-museum fa-2x mb-2"></i>
+                        <h3>@Model.Count()</h3>
+                        <p class="mb-0">Експонатів у колекції</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (ViewBag.Categories != null)
+{
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="category-filter">
+                <div class="btn-group w-100" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-category="all">
+                        <i class="fas fa-th me-2"></i>Всі експонати
+                    </button>
+                    @foreach (var category in ViewBag.Categories as IEnumerable<string> ?? new List<string>())
+                    {
+                        <button type="button" class="btn btn-outline-primary" data-category="@category">
+                            <i class="fas @(GetCategoryIcon(category)) me-2"></i>@category
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">
+            <i class="fas fa-th-large me-2"></i>
+            Всі експонати
+        </h2>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                <h3 class="text-muted">Експонати не знайдено</h3>
+                <p class="text-muted">Спробуйте оновити сторінку або перевірити підключення до бази даних.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var exhibit in Model)
+                {
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card exhibit-card h-100">
+                            <div class="position-relative">
+                                <span class="category-badge">@exhibit.Category</span>
+                                <img src="@(string.IsNullOrEmpty(exhibit.ImageUrl) ? GetDefaultImage(exhibit.Category) : exhibit.ImageUrl)"
+     class="card-img-top exhibit-image"
+     alt="@exhibit.Title"
+     onerror="this.src='@GetDefaultImage(exhibit.Category)'">
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">@exhibit.Title</h5>
+                                <p class="card-text flex-grow-1">@(exhibit.Description.Length > 100 ? exhibit.Description.Substring(0, 100) + "..." : exhibit.Description)</p>
+                                <div class="row text-muted small mb-3">
+                                    <div class="col-6">
+                                        <i class="fas fa-calendar-alt me-1"></i> @exhibit.Year
+                                    </div>
+                                    <div class="col-6">
+                                        <i class="fas fa-clock me-1"></i> @exhibit.Period
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex align-items-center">
+                                        <span class="text-warning me-2">
+                                            <i class="fas fa-star"></i> @exhibit.Rating.ToString("0.0")
+                                        </span>
+                                    </div>
+                                    <a href="/home/exhibitdetail/@exhibit.Id" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-arrow-right me-1"></i>
+                                        Докладніше
+                                    </a>
+                                </div>
+                            </div>
+                            @if (exhibit.Price > 0)
+                            {
+                                <div class="card-footer bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="fw-bold text-success">
+    @if (exhibit.Price.HasValue && exhibit.Price > 0)
+    {
+        @exhibit.Price.Value.ToString("N0", new System.Globalization.CultureInfo("uk-UA"))<text> грн</text>
+    }
+    else
+    {
+        <text>Безкоштовно</text>
+    }
+</span>
+                                        <span class="badge @(exhibit.Available ? "bg-success" : "bg-secondary")">
+                                            @(exhibit.Available ? "Доступно" : "Недоступно")
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Category filtering
+            $('.category-filter .btn').on('click', function() {
+                $('.category-filter .btn').removeClass('active');
+                $(this).addClass('active');
+
+                var category = $(this).data('category');
+
+                if (category === 'all') {
+                    $('.exhibit-card').parent().show();
+                } else {
+                    $('.exhibit-card').each(function() {
+                        var cardCategory = $(this).find('.category-badge').text();
+                        if (cardCategory === category) {
+                            $(this).parent().show();
+                        } else {
+                            $(this).parent().hide();
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+}

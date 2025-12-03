@@ -1,0 +1,105 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with cultural pattern -->
+  <rect width="400" height="300" fill="#FFF8DC"/>
+
+  <!-- Theater masks -->
+  <g transform="translate(200, 100)">
+    <!-- Comedy mask (left) -->
+    <g transform="translate(-40, 0)">
+      <ellipse cx="0" cy="0" rx="35" ry="40" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+      <!-- Eyes -->
+      <ellipse cx="-12" cy="-10" rx="5" ry="8" fill="#FFFFFF" stroke="#DAA520" stroke-width="1"/>
+      <ellipse cx="12" cy="-10" rx="5" ry="8" fill="#FFFFFF" stroke="#DAA520" stroke-width="1"/>
+      <circle cx="-12" cy="-10" r="3" fill="#000000"/>
+      <circle cx="12" cy="-10" r="3" fill="#000000"/>
+      <!-- Smiling mouth -->
+      <path d="M-20,10 Q0,25 20,10" stroke="#DAA520" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Nose -->
+      <path d="M0,-5 L-3,5 L3,5 Z" fill="#DAA520" stroke="#B8860B" stroke-width="1"/>
+      <!-- Eyebrows -->
+      <path d="M-20,-20 Q-12,-18 -8,-20" stroke="#DAA520" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M20,-20 Q12,-18 8,-20" stroke="#DAA520" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- Tragedy mask (right) -->
+    <g transform="translate(40, 0)">
+      <ellipse cx="0" cy="0" rx="35" ry="40" fill="#C0C0C0" stroke="#808080" stroke-width="2"/>
+      <!-- Eyes -->
+      <ellipse cx="-12" cy="-10" rx="5" ry="8" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>
+      <ellipse cx="12" cy="-10" rx="5" ry="8" fill="#FFFFFF" stroke="#808080" stroke-width="1"/>
+      <circle cx="-12" cy="-10" r="3" fill="#000000"/>
+      <circle cx="12" cy="-10" r="3" fill="#000000"/>
+      <!-- Sad mouth -->
+      <path d="M-20,15 Q0,0 20,15" stroke="#808080" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Tears -->
+      <ellipse cx="-15" cy="-2" rx="3" ry="5" fill="#87CEEB" opacity="0.7"/>
+      <ellipse cx="15" cy="-2" rx="3" ry="5" fill="#87CEEB" opacity="0.7"/>
+      <!-- Nose -->
+      <path d="M0,-5 L-3,5 L3,5 Z" fill="#808080" stroke="#696969" stroke-width="1"/>
+      <!-- Eyebrows -->
+      <path d="M-20,-15 Q-12,-18 -8,-15" stroke="#808080" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M20,-15 Q12,-18 8,-15" stroke="#808080" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Musical notes -->
+  <g transform="translate(80, 180)">
+    <!-- First note -->
+    <g transform="translate(0, 0)">
+      <ellipse cx="0" cy="20" rx="5" ry="3" fill="#8B4513" transform="rotate(-20 0 20)"/>
+      <rect x="4" y="-10" width="2" height="30" fill="#8B4513"/>
+      <path d="M6,-10 L6,-5 L15,-8 L15,-13 Z" fill="#8B4513"/>
+    </g>
+
+    <!-- Second note -->
+    <g transform="translate(30, -5)">
+      <ellipse cx="0" cy="20" rx="5" ry="3" fill="#8B4513" transform="rotate(-20 0 20)"/>
+      <rect x="4" y="-5" width="2" height="25" fill="#8B4513"/>
+      <path d="M6,-5 L6,0 L20,-3 L20,-8 Z" fill="#8B4513"/>
+    </g>
+
+    <!-- Third note -->
+    <g transform="translate(60, 5)">
+      <ellipse cx="0" cy="20" rx="5" ry="3" fill="#8B4513" transform="rotate(-20 0 20)"/>
+      <rect x="4" y="-15" width="2" height="35" fill="#8B4513"/>
+    </g>
+  </g>
+
+  <!-- Dance ribbons -->
+  <g transform="translate(300, 180)">
+    <path d="M0,0 Q20,10 30,25 Q20,30 10,35 Q-10,25 0,0" fill="#FF69B4" opacity="0.7" stroke="#FF1493" stroke-width="1"/>
+    <path d="M10,5 Q30,15 40,30 Q30,35 20,40 Q0,30 10,5" fill="#9370DB" opacity="0.7" stroke="#8A2BE2" stroke-width="1"/>
+    <path d="M-5,10 Q15,20 25,35 Q15,40 5,45 Q-15,35 -5,10" fill="#87CEEB" opacity="0.7" stroke="#4682B4" stroke-width="1"/>
+  </g>
+
+  <!-- Book -->
+  <g transform="translate(120, 220)">
+    <rect x="-20" y="-15" width="40" height="30" fill="#8B4513" stroke="#654321" stroke-width="2" rx="2"/>
+    <rect x="-18" y="-13" width="36" height="26" fill="#FAEBD7" stroke="#D2691E" stroke-width="1"/>
+    <!-- Book pages -->
+    <line x1="-15" y1="-8" x2="15" y2="-8" stroke="#D2691E" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-15" y1="-3" x2="15" y2="-3" stroke="#D2691E" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-15" y1="2" x2="15" y2="2" stroke="#D2691E" stroke-width="0.5" opacity="0.6"/>
+    <line x1="-15" y1="7" x2="15" y2="7" stroke="#D2691E" stroke-width="0.5" opacity="0.6"/>
+    <!-- Book spine -->
+    <line x1="0" y1="-13" x2="0" y2="13" stroke="#654321" stroke-width="2"/>
+  </g>
+
+  <!-- Globe -->
+  <g transform="translate(280, 220)">
+    <circle cx="0" cy="0" r="25" fill="#4169E1" stroke="#1E3A8A" stroke-width="2" opacity="0.8"/>
+    <!-- Continents -->
+    <ellipse cx="-8" cy="-5" rx="8" ry="10" fill="#228B22" opacity="0.7"/>
+    <ellipse cx="10" cy="5" rx="6" ry="8" fill="#228B22" opacity="0.7"/>
+    <ellipse cx="0" cy="10" rx="10" ry="5" fill="#228B22" opacity="0.7"/>
+    <!-- Latitude lines -->
+    <ellipse cx="0" cy="0" rx="25" ry="5" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="0" cy="0" rx="25" ry="15" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    <!-- Longitude lines -->
+    <ellipse cx="0" cy="0" rx="5" ry="25" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+    <ellipse cx="0" cy="0" rx="15" ry="25" fill="none" stroke="white" stroke-width="0.5" opacity="0.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B4513" font-weight="bold">Культура</text>
+</svg>

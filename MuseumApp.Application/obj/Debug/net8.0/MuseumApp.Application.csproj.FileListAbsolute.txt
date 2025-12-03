@@ -1,0 +1,17 @@
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Application.deps.json
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Application.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Application.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Contracts.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Domain.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Domain.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\bin\Debug\net8.0\MuseumApp.Contracts.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.csproj.AssemblyReference.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.AssemblyInfoInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.AssemblyInfo.cs
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.csproj.CoreCompileInputs.cache
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumAp.0CF400C3.Up2Date
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\refint\MuseumApp.Application.dll
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\MuseumApp.Application.pdb
+D:\STUDY\Kurs_3\Museum\src\MuseumApp.Application\obj\Debug\net8.0\ref\MuseumApp.Application.dll

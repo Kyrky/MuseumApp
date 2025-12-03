@@ -1,0 +1,6 @@
+@MuseumAPI.API_HostAddress = http://localhost:5044
+
+GET {{MuseumAPI.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

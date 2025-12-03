@@ -1,0 +1,189 @@
+@model MuseumApp.Contracts.Exhibits.ExhibitResponse
+@{
+    ViewData["Title"] = Model?.Title ?? "Експонат не знайдено";
+
+    string GetDefaultImage(string category)
+    {
+        string baseUrl = "/images/exhibits/";
+        return category switch
+        {
+            "Археология" or "Археологія" => baseUrl + "ancient-world.svg",
+            "Давній світ" => baseUrl + "ancient-world.svg",
+            "Мистецтво" or "Живопись" => baseUrl + "renaissance-art.svg",
+            "Відродження" => baseUrl + "renaissance-art.svg",
+            "Історія" => baseUrl + "history.svg",
+            "Наука" or "Сучасна наука" => baseUrl + "modern-science.svg",
+            "Культура" => baseUrl + "culture.svg",
+            "Етнографія" or "Этнография" => baseUrl + "ethnography.svg",
+            "Українська спадщина" or "Давня Україна" => baseUrl + "ukrainian-heritage.svg",
+            "Середньовіччя" => baseUrl + "medieval.svg",
+            "Нумизматика" => baseUrl + "default.svg",
+            "Оружие" or "Зброя" => baseUrl + "weapons-armor.svg",
+            "Ювелирные изделия" => baseUrl + "ancient-world.svg",
+            "Керамика" => baseUrl + "ethnography.svg",
+            "Скульптура" => baseUrl + "renaissance-art.svg",
+            "Фотография" => baseUrl + "modern-science.svg",
+            "Техника" => baseUrl + "modern-science.svg",
+            "Природа" => baseUrl + "default.svg",
+            "Документи" => baseUrl + "ancient-world.svg",
+            "Музичні інструменти" => baseUrl + "culture.svg",
+            "Фалеристика" => baseUrl + "default.svg",
+            "Меч" => baseUrl + "sword.svg",
+            "Нагрудник" => baseUrl + "chest-armor.svg",
+            _ => baseUrl + "default.svg"
+        };
+    }
+}
+
+@if (Model == null)
+{
+    <div class="text-center py-5">
+        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+        <h2>Експонат не знайдено</h2>
+        <p class="text-muted">Запитаний експонат не існує або був видалено.</p>
+        <a href="/" class="btn btn-primary">
+            <i class="fas fa-arrow-left me-2"></i>
+            Повернутися на головну
+        </a>
+    </div>
+}
+else
+{
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/">
+                    <i class="fas fa-home me-1"></i>
+                    Головна
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="/category/@Model.Category">@Model.Category</a>
+            </li>
+            <li class="breadcrumb-item active">@Model.Title</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <img src="@(string.IsNullOrEmpty(Model.ImageUrl) ? GetDefaultImage(Model.Category) : Model.ImageUrl)"
+     class="card-img-top"
+     alt="@Model.Title"
+     style="height: 500px; object-fit: cover;"
+     onerror="this.src='@GetDefaultImage(Model.Category)'">
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h1 class="card-title mb-3">@Model.Title</h1>
+
+                    <div class="mb-3">
+                        <span class="badge bg-primary fs-6">@Model.Category</span>
+                    </div>
+
+                    <p class="card-text fs-5">@Model.Description</p>
+
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-calendar-alt me-1"></i>
+                                Період створення
+                            </small>
+                            <strong>@Model.Period</strong>
+                        </div>
+                        <div class="col-6">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-clock me-1"></i>
+                                Рік
+                            </small>
+                            <strong>@Model.Year</strong>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <small class="text-muted d-block">
+                            <i class="fas fa-map-marker-alt me-1"></i>
+                            Розташування
+                        </small>
+                        <strong>@Model.Location</strong>
+                    </div>
+
+                    @if (Model.Price > 0)
+                    {
+                        <div class="alert alert-info mb-3">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h5 class="mb-1">@(Model.Price?.ToString("C", new System.Globalization.CultureInfo("uk-UA")) ?? "Безкоштовно")</h5>
+                                    <small class="text-muted">Вартість експоната</small>
+                                </div>
+                                <span class="badge @(Model.Available ? "bg-success" : "bg-secondary") fs-6">
+                                    @(Model.Available ? "Доступно" : "Недоступно")
+                                </span>
+                            </div>
+                        </div>
+                    }
+
+                    <hr>
+
+                    <div class="row text-center mb-4">
+                        <div class="col-12">
+                            <div class="text-warning">
+                                <i class="fas fa-star fa-2x mb-1"></i>
+                                <h4>@Model.Rating.ToString("F1")</h4>
+                                <small class="text-muted">Рейтинг</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <a href="/" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Повернутися до списку
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Інформація
+                    </h5>
+                    <div class="small text-muted">
+                        <div class="mb-2">
+                            <strong>ID експоната:</strong> @Model.Id
+                        </div>
+                        <div class="mb-2">
+                            <strong>Дата створення:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+                        <div>
+                            <strong>Останнє оновлення:</strong> @Model.UpdatedAt.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">
+                        <i class="fas fa-layer-group me-2"></i>
+                        Схожі експонати
+                    </h3>
+                    <p class="text-muted">
+                        Тут можна відобразити схожі експонати з тієї ж категорії або періоду.
+                        Ця функція буде доступна в наступній версії.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+}

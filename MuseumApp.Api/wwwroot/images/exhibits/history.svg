@@ -1,0 +1,86 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background with vintage parchment color -->
+  <rect width="400" height="300" fill="#F4ECD8"/>
+
+  <!-- Ancient scroll -->
+  <g transform="translate(200, 120)">
+    <!-- Scroll body -->
+    <rect x="-80" y="-40" width="160" height="80" fill="#FAEBD7" stroke="#8B4513" stroke-width="2" rx="5"/>
+
+    <!-- Scroll text lines -->
+    <line x1="-60" y1="-25" x2="-20" y2="-25" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-10" y1="-25" x2="30" y2="-25" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="40" y1="-25" x2="60" y2="-25" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <line x1="-60" y1="-15" x2="-30" y2="-15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-20" y1="-15" x2="20" y2="-15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="30" y1="-15" x2="60" y2="-15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <line x1="-60" y1="-5" x2="-40" y2="-5" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-30" y1="-5" x2="10" y2="-5" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="20" y1="-5" x2="50" y2="-5" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <line x1="-60" y1="5" x2="-20" y2="5" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-10" y1="5" x2="40" y2="5" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <line x1="-60" y1="15" x2="-35" y2="15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-25" y1="15" x2="5" y2="15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="15" y1="15" x2="45" y2="15" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <line x1="-60" y1="25" x2="-30" y2="25" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+    <line x1="-20" y1="25" x2="30" y2="25" stroke="#8B4513" stroke-width="1" opacity="0.6"/>
+
+    <!-- Scroll ends -->
+    <ellipse cx="-80" cy="0" rx="15" ry="35" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+    <ellipse cx="80" cy="0" rx="15" ry="35" fill="#D2691E" stroke="#8B4513" stroke-width="2"/>
+
+    <!-- Seal/wax stamp -->
+    <circle cx="50" cy="20" r="12" fill="#DC143C" stroke="#8B0000" stroke-width="1"/>
+    <text x="50" y="24" text-anchor="middle" font-family="serif" font-size="10" fill="white" font-weight="bold">SEAL</text>
+  </g>
+
+  <!-- Hourglass -->
+  <g transform="translate(100, 180)">
+    <!-- Hourglass frame -->
+    <rect x="-25" y="-40" width="50" height="80" fill="none" stroke="#8B4513" stroke-width="3" rx="5"/>
+    <!-- Top bulb -->
+    <path d="M-20,-35 L20,-35 L0,-5 Z" fill="#87CEEB" opacity="0.7"/>
+    <!-- Bottom bulb with sand -->
+    <path d="M-20,35 L20,35 L0,5 Z" fill="#F4A460" opacity="0.8"/>
+    <!-- Sand falling -->
+    <circle cx="0" cy="0" r="1" fill="#F4A460"/>
+    <circle cx="0" cy="3" r="1.5" fill="#F4A460"/>
+    <circle cx="0" cy="6" r="1" fill="#F4A460"/>
+    <!-- Wood bases -->
+    <rect x="-30" y="-45" width="60" height="8" fill="#8B4513" stroke="#654321" stroke-width="1" rx="2"/>
+    <rect x="-30" y="37" width="60" height="8" fill="#8B4513" stroke="#654321" stroke-width="1" rx="2"/>
+  </g>
+
+  <!-- Quill pen -->
+  <g transform="translate(300, 180)">
+    <!-- Feather -->
+    <path d="M0,0 Q-15,-30 -10,-50 Q-5,-40 0,-45 Q5,-40 10,-50 Q15,-30 0,0" fill="#FFFFFF" stroke="#D3D3D3" stroke-width="1"/>
+    <!-- Quill lines -->
+    <line x1="0" y1="-10" x2="0" y2="-30" stroke="#D3D3D3" stroke-width="0.5"/>
+    <line x1="-3" y1="-15" x2="-3" y2="-35" stroke="#D3D3D3" stroke-width="0.5"/>
+    <line x1="3" y1="-15" x2="3" y2="-35" stroke="#D3D3D3" stroke-width="0.5"/>
+    <!-- Pen tip -->
+    <polygon points="0,0 -2,5 0,8 2,5" fill="#2C3E50"/>
+    <!-- Ink -->
+    <ellipse cx="0" cy="10" rx="8" ry="3" fill="#1C1C1C"/>
+  </g>
+
+  <!-- Ancient coin -->
+  <g transform="translate(200, 220)">
+    <circle cx="0" cy="0" r="20" fill="#DAA520" stroke="#B8860B" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="none" stroke="#B8860B" stroke-width="1"/>
+    <!-- Emperor profile -->
+    <circle cx="-5" cy="-3" r="6" fill="#CD853F"/>
+    <path d="M-11,-3 Q-8,-8 -5,-3 Q-2,1 1,0" stroke="#8B4513" stroke-width="1" fill="none"/>
+    <!-- Text around coin -->
+    <text x="0" y="8" text-anchor="middle" font-family="serif" font-size="6" fill="#8B4513">IMP • AUG</text>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="280" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#8B4513" font-weight="bold">Історія</text>
+</svg>

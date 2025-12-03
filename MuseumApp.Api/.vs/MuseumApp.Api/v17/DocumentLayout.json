@@ -1,0 +1,413 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\home\\exhibitdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\home\\exhibitdetail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\home\\category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\home\\category.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\services\\cookiequerystorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:services\\cookiequerystorageservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:views\\admin\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2329475-FB74-496A-B0C4-81BD0F079E29}|..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.infrastructure\\persistence\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2329475-FB74-496A-B0C4-81BD0F079E29}|..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.infrastructure\\persistence\\dataseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:appsettings.local.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E187A4BA-40B3-4495-8C80-D7BC91865C0A}|..\\MuseumApp.Application\\MuseumApp.Application.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.application\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2329475-FB74-496A-B0C4-81BD0F079E29}|..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.infrastructure\\museumapp.infrastructure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C1586B27-DF79-49A3-932A-BACB52F2D7EA}|..\\MuseumApp.Domain\\MuseumApp.Domain.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.domain\\museumapp.domain.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E187A4BA-40B3-4495-8C80-D7BC91865C0A}|..\\MuseumApp.Application\\MuseumApp.Application.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.application\\museumapp.application.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AF83E029-B28E-4B3C-B1E6-F1BBD1F54BF7}|..\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.contracts\\museumapp.contracts.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\museumapi.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:museumapi.api.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\controllers\\museumscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:controllers\\museumscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.api\\controllers\\exhibitscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0142476D-591C-073F-C6EB-BBD6FCDFA917}|MuseumAPI.API.csproj|solutionrelative:controllers\\exhibitscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C2329475-FB74-496A-B0C4-81BD0F079E29}|..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj|d:\\study\\kurs_3\\museum\\src\\museumapp.infrastructure\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Reports.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Admin\\Reports.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Reports.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Admin\\Reports.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Reports.cshtml",
+              "ViewState": "AgIAAKgCAAAAAAAAAADgv8ECAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:16:58.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Category.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\Category.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Category.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\Category.cshtml",
+              "RelativeToolTip": "Views\\Home\\Category.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:16:30.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:16:24.633Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-02T22:16:23.315Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "CookieQueryStorageService.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Services\\CookieQueryStorageService.cs",
+              "RelativeDocumentMoniker": "Services\\CookieQueryStorageService.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Services\\CookieQueryStorageService.cs",
+              "RelativeToolTip": "Services\\CookieQueryStorageService.cs",
+              "ViewState": "AgIAACsAAAAAAAAAAIAwwOYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-02T00:12:17.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ExhibitDetail.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\ExhibitDetail.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\ExhibitDetail.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\ExhibitDetail.cshtml",
+              "RelativeToolTip": "Views\\Home\\ExhibitDetail.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAADwvyEAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-01T20:07:09.599Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAADUAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-01T18:14:49.648Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "appsettings.Development.json",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.Development.json",
+              "RelativeToolTip": "appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-01T15:18:19.478Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Application\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Application\\DependencyInjection.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Application\\DependencyInjection.cs",
+              "RelativeToolTip": "..\\MuseumApp.Application\\DependencyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T19:02:04.314Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "MuseumApp.Domain.csproj",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Domain\\MuseumApp.Domain.csproj",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Domain\\MuseumApp.Domain.csproj",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Domain\\MuseumApp.Domain.csproj",
+              "RelativeToolTip": "..\\MuseumApp.Domain\\MuseumApp.Domain.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-27T19:01:38.324Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MuseumApp.Contracts.csproj",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj",
+              "RelativeToolTip": "..\\MuseumApp.Contracts\\MuseumApp.Contracts.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-27T19:01:34.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAADgvzwAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T22:14:44.851Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Admin\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Admin\\Index.cshtml",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Views\\Admin\\Index.cshtml",
+              "RelativeToolTip": "Views\\Admin\\Index.cshtml",
+              "ViewState": "AgIAADsAAAAAAAAAAAAYwE8AAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-12-01T22:08:49.885Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\Persistence\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Infrastructure\\Persistence\\AppDbContext.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\Persistence\\AppDbContext.cs",
+              "RelativeToolTip": "..\\MuseumApp.Infrastructure\\Persistence\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T17:32:35.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "MuseumApp.Application.csproj",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Application\\MuseumApp.Application.csproj",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Application\\MuseumApp.Application.csproj",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Application\\MuseumApp.Application.csproj",
+              "RelativeToolTip": "..\\MuseumApp.Application\\MuseumApp.Application.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-27T18:56:25.916Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "appsettings.Local.json",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.Local.json",
+              "RelativeDocumentMoniker": "appsettings.Local.json",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.Local.json",
+              "RelativeToolTip": "appsettings.Local.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-01T15:18:20.95Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "DataSeeder.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\Persistence\\DataSeeder.cs",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Infrastructure\\Persistence\\DataSeeder.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\Persistence\\DataSeeder.cs",
+              "RelativeToolTip": "..\\MuseumApp.Infrastructure\\Persistence\\DataSeeder.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAgwCIAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T15:18:27.859Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "MuseumApp.Infrastructure.csproj",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj",
+              "RelativeToolTip": "..\\MuseumApp.Infrastructure\\MuseumApp.Infrastructure.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAABjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-27T18:54:30.437Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "MuseumAPI.API.csproj",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\MuseumAPI.API.csproj",
+              "RelativeDocumentMoniker": "MuseumAPI.API.csproj",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\MuseumAPI.API.csproj",
+              "RelativeToolTip": "MuseumAPI.API.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2025-11-27T18:52:38.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-27T18:52:34.536Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "MuseumsController.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Controllers\\MuseumsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\MuseumsController.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Controllers\\MuseumsController.cs",
+              "RelativeToolTip": "Controllers\\MuseumsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T17:57:58.771Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "ExhibitsController.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Controllers\\ExhibitsController.cs",
+              "RelativeDocumentMoniker": "Controllers\\ExhibitsController.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Api\\Controllers\\ExhibitsController.cs",
+              "RelativeToolTip": "Controllers\\ExhibitsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T17:57:58.078Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "..\\MuseumApp.Infrastructure\\DependencyInjection.cs",
+              "ToolTip": "D:\\STUDY\\Kurs_3\\Museum\\src\\MuseumApp.Infrastructure\\DependencyInjection.cs",
+              "RelativeToolTip": "..\\MuseumApp.Infrastructure\\DependencyInjection.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-27T17:35:25.149Z"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{519e8a32-1c95-4a42-956f-2cee2f28eb0f}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
